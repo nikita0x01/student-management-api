@@ -1,0 +1,110 @@
+{
+	"info": {
+		"_postman_id": "school-management-api",
+		"name": "School Management API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "school-management"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": ["{{base_url}}"],
+					"path": ["health"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add School",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Delhi Public School\",\n  \"address\": \"Sector 45, Gurgaon, Haryana\",\n  \"latitude\": 28.4471,\n  \"longitude\": 77.0465\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/addSchool",
+					"host": ["{{base_url}}"],
+					"path": ["api", "addSchool"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Schools",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/listSchools?latitude=28.6139&longitude=77.2090",
+					"host": ["{{base_url}}"],
+					"path": ["api", "listSchools"],
+					"query": [
+						{
+							"key": "latitude",
+							"value": "28.6139",
+							"description": "User's latitude"
+						},
+						{
+							"key": "longitude",
+							"value": "77.2090",
+							"description": "User's longitude"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API Documentation",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/",
+					"host": ["{{base_url}}"],
+					"path": [""]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
